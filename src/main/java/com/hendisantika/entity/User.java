@@ -49,9 +49,14 @@ public class User implements UserDetails {
         return authorities;
     }
 
-    @Override
+@Override
     public String getUsername() {
         return email;
+    }
+
+    @Override
+    public String getPassword() {
+        return password;
     }
 
     @Override

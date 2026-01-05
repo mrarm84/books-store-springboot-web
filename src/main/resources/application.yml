@@ -2,9 +2,9 @@ server:
   port: 8080
 spring:
   datasource:
-    url:  jdbc:postgresql://ec2-34-231-63-30.compute-1.amazonaws.com/d84akn0tht1rpv?createDatabaseIfNotExist=true&useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=Asia/Jakarta&useSSL=false
-    username: oqnzosdwphclfq
-    password: 6d4c5d824316c2de1e23ae594ea7df946678a7cf515302471a2863fce5867a88
+    url: jdbc:postgresql://localhost:5432/bookstore
+    username: bookstore_user
+    password: bookstore_pass
   jpa:
     hibernate:
       ddl-auto: update
