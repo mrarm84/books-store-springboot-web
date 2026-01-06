@@ -1,13 +1,10 @@
 package com.hendisantika.entity;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
+import java.util.HashSet;
+import java.util.Set;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -27,9 +24,13 @@ public class Books {
   @Column(nullable = false, name = "title")
   private String title;
 
-  @NotEmpty(message = "Author is required")
-  @Column(nullable = false, name = "author")
-  private String author;
+  @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @JoinTable(
+    name = "book_authors",
+    joinColumns = @JoinColumn(name = "book_id"),
+    inverseJoinColumns = @JoinColumn(name = "author_id")
+  )
+  private Set<Author> authors;
 
   @NotEmpty(message = "Description name is required")
   @Column(nullable = false, name = "description")
@@ -42,4 +43,10 @@ public class Books {
   @NotNull(message = "Stock is required")
   @Column(nullable = false, name = "stock")
   private int stock;
+
+  @Column(name = "rating", precision = 3, scale = 1)
+  private Double rating;
+
+  @Column(name = "rating_count")
+  private Integer ratingCount;
 }

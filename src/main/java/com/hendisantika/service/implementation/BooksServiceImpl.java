@@ -25,23 +25,23 @@ public class BooksServiceImpl implements BooksService {
   }
 
   @Override
+  public List<Books> getTopRatedBooks() {
+    return booksRepository.findByRatingIsNotNullOrderByRatingDesc();
+  }
+
+  @Override
   public Optional<Books> findById(Long id) {
     return booksRepository.findById(id);
   }
 
   @Override
-  public Optional<Books> findByAuthor(String author) {
-    return booksRepository.findByAuthor(author);
-  }
-
-  @Override
-  public Books save(Books std) {
-    return booksRepository.save(std);
+  public Books save(Books book) {
+    return booksRepository.save(book);
   }
 
   @Override
   public void deleteById(Long id) {
     booksRepository.deleteById(id);
   }
-
 }
+

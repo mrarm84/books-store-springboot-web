@@ -8,11 +8,12 @@ import com.hendisantika.entity.Books;
 public interface BooksService {
   List<Books> getAllBooks();
 
+  List<Books> getTopRatedBooks();
+
   Optional<Books> findById(Long id);
 
-  Optional<Books> findByAuthor(String author);
-
-  Books save(Books std);
+  Books save(Books book);
 
   void deleteById(Long id);
 }
+

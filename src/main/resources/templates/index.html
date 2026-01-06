@@ -25,19 +25,22 @@
   <div class="container mt-3">
 
     <div class="row">
-      <div class="col-md-9">
+      <div class="col-md-12">
         <div class="card shadow mt-3 p-3" style="border-radius: 1em;">
 
           <h2><i class="fa fa-table me-2"></i>Books Data</h2>
 
-          <a class="btn btn-warning my-3" role="button" th:href="@{/create}"><i class="fa fa-user-plus me-2"></i>Add
-            Book</a>
+          <div class="d-flex justify-content-between align-items-center my-3">
+            <a class="btn btn-warning" role="button" th:href="@{/create}"><i class="fa fa-user-plus me-2"></i>Add Book</a>
+            <a class="btn btn-info" role="button" th:href="@{/authors}"><i class="fa fa-users me-2"></i>Manage Authors</a>
+          </div>
 
           <table class="table table-striped text-center" style="width: 100%;">
             <thead class="bg-dark text-light">
               <tr>
                 <th scope="col">Title</th>
-                <th scope="col">Author</th>
+                <th scope="col">Authors</th>
+                <th scope="col">Rating</th>
                 <th scope="col">Price</th>
                 <th scope="col">Stock</th>
                 <th scope="col">Action</th>
@@ -46,7 +49,19 @@
             <tbody>
               <tr th:each="s : ${books}">
                 <td scope="col" th:text="${s.title}"></td>
-                <td scope="col" th:text="${s.author}"></td>
+                <td scope="col">
+                  <span th:if="${s.authors != null and not #lists.isEmpty(s.authors)}" 
+                        th:each="author, stat : ${s.authors}"
+                        th:text="${author.name + (not stat.last ? ', ' : '')}">
+                  </span>
+                  <span th:if="${s.authors == null or #lists.isEmpty(s.authors)}" class="text-muted">None</span>
+                </td>
+                <td scope="col">
+                  <span th:if="${s.rating != null}" class="text-warning">
+                    <i class="fa fa-star"></i> <span th:text="${#numbers.formatDecimal(s.rating, 1, 1)}"></span>
+                  </span>
+                  <span th:if="${s.rating == null}" class="text-muted">-</span>
+                </td>
                 <td scope="col" th:text="${'Rp'+ s.price}"></td>
                 <td scope="col" th:text="${s.stock +' pcs'}"></td>
                 <td scope="col">

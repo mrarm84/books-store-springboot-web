@@ -1,0 +1,56 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <title>Books Store | Add & Edit Author</title>
+
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+  <!-- Fontawesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card shadow mt-3 px-2" style="border-radius: 1em;">
+          <h2 class="my-3 mx-3"><i class="fa fa-user-plus me-2"></i>Form Author</h2>
+          <form class="form-horizontal" method="post" th:action="@{/authors/create}" th:object="${author}">
+            <input th:field="*{id}" type="hidden" />
+
+            <div class="form-group mx-3 my-3">
+              <label class="control-label">Name :</label>
+              <div class="col-sm-12">
+                <input class="form-control" th:field="*{name}" type="text" id="name" placeholder="Author Name" required>
+              </div>
+            </div>
+
+            <div class="form-group mx-3 my-3">
+              <label class="control-label">Biography :</label>
+              <div class="col-sm-12">
+                <textarea class="form-control" th:field="*{biography}" id="biography"
+                  placeholder="Author Biography" rows="5"></textarea>
+              </div>
+            </div>
+
+            <div class="form-group mx-3 my-3">
+              <button class="btn btn-primary" type="submit" value="Save"><i class="fa fa-save me-2"></i> Save</button>
+              <a class="btn btn-danger" role="button" th:href="@{/authors}"><i
+                  class="fa fa-angle-double-left me-2"></i>Back</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

@@ -50,16 +50,18 @@ public class BooksController {
   @PutMapping(value = "/{id}")
   public Books updateBooks(@PathVariable("id") @Min(1) Long id, @Valid @RequestBody Books newStd) {
 
-    Books student = booksService.findById(id)
+    Books book = booksService.findById(id)
         .orElseThrow(() -> new BooksNotFoundException("Books with " + id + " is not found!"));
 
-    student.setTitle(newStd.getTitle());
-    student.setAuthor(newStd.getAuthor());
-    student.setDescription(newStd.getDescription());
-    student.setPrice(newStd.getPrice());
-    student.setStock(newStd.getStock());
+    book.setTitle(newStd.getTitle());
+    book.setAuthors(newStd.getAuthors());
+    book.setDescription(newStd.getDescription());
+    book.setPrice(newStd.getPrice());
+    book.setStock(newStd.getStock());
+    book.setRating(newStd.getRating());
+    book.setRatingCount(newStd.getRatingCount());
 
-    return booksService.save(student);
+    return booksService.save(book);
   }
 
   @DeleteMapping(value = "/{id}")
